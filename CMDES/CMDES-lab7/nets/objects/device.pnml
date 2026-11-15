@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="Device" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>Device</text>
+    </name>
+    <page id="object0">
+      <name>
+        <text>Free elements</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" index="0" modelId="free" name="Free elements" priority="0" x="0" y="0"/>
+      </toolspecific>
+      <place id="at">
+        <name>
+          <text>біля пристрою</text>
+        </name>
+        <graphics>
+          <position x="0" y="0"/>
+        </graphics>
+      </place>
+      <place id="free">
+        <name>
+          <text>пристрій вільний</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="-150" y="160"/>
+        </graphics>
+      </place>
+      <place id="done">
+        <name>
+          <text>оброблено</text>
+        </name>
+        <graphics>
+          <position x="0" y="320"/>
+        </graphics>
+      </place>
+      <place id="next">
+        <name>
+          <text>наступна точка</text>
+        </name>
+        <graphics>
+          <position x="300" y="0"/>
+        </graphics>
+      </place>
+      <transition id="proc">
+        <name>
+          <text>обробка</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+          <priority>1</priority>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1" y="160"/>
+        </graphics>
+      </transition>
+      <transition id="move">
+        <name>
+          <text>конвеєр</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="150" y="0"/>
+        </graphics>
+      </transition>
+      <arc id="a1" source="at" target="proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a2" source="free" target="proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a5" source="at" target="move">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a3" source="proc" target="free">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a4" source="proc" target="done">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a6" source="move" target="next">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <toolspecific tool="PetriObjModel" version="2.8.1">
+      <petriObjectLinks/>
+    </toolspecific>
+  </net>
+</pnml>

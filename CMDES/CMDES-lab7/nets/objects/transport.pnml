@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="Transport" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>Transport</text>
+    </name>
+    <page id="object0">
+      <name>
+        <text>Free elements</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" index="0" modelId="free" name="Free elements" priority="0" x="0" y="0"/>
+      </toolspecific>
+      <place id="at">
+        <name>
+          <text>робот біля деталі</text>
+        </name>
+        <graphics>
+          <position x="0" y="0"/>
+        </graphics>
+      </place>
+      <place id="loaded">
+        <name>
+          <text>робот з деталлю</text>
+        </name>
+        <graphics>
+          <position x="300" y="0"/>
+        </graphics>
+      </place>
+      <place id="freed">
+        <name>
+          <text>звільнене місце</text>
+        </name>
+        <graphics>
+          <position x="150" y="150"/>
+        </graphics>
+      </place>
+      <place id="deliv">
+        <name>
+          <text>доставлена деталь</text>
+        </name>
+        <graphics>
+          <position x="600" y="0"/>
+        </graphics>
+      </place>
+      <place id="rfree">
+        <name>
+          <text>робот вільний у пункті призначення</text>
+        </name>
+        <graphics>
+          <position x="450" y="150"/>
+        </graphics>
+      </place>
+      <transition id="grab">
+        <name>
+          <text>захоплення</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>8.0</timeDelay>
+          <delayMeanValue>8.0</delayMeanValue>
+          <standardDeviation>1.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="150" y="0"/>
+        </graphics>
+      </transition>
+      <transition id="carry">
+        <name>
+          <text>переміщення і вивільнення</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>14.0</timeDelay>
+          <delayMeanValue>14.0</delayMeanValue>
+          <standardDeviation>1.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="450" y="0"/>
+        </graphics>
+      </transition>
+      <arc id="a1" source="at" target="grab">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a4" source="loaded" target="carry">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a2" source="grab" target="loaded">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a3" source="grab" target="freed">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a5" source="carry" target="deliv">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a6" source="carry" target="rfree">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <toolspecific tool="PetriObjModel" version="2.8.1">
+      <petriObjectLinks/>
+    </toolspecific>
+  </net>
+</pnml>

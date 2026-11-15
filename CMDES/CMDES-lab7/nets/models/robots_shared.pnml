@@ -1,0 +1,1146 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="RobotsShared" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>RobotsShared</text>
+    </name>
+    <page id="object0">
+      <name>
+        <text>Надходження(40)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="195" index="0" modelId="arr" name="Надходження(40)" priority="0" width="450" x="-175" y="-800"/>
+      </toolspecific>
+      <place id="arr_gen">
+        <name>
+          <text>генератор</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="-100" y="-700"/>
+        </graphics>
+      </place>
+      <place id="arr_wait">
+        <name>
+          <text>деталь на пункті прибуття</text>
+        </name>
+        <graphics>
+          <position x="200" y="-700"/>
+        </graphics>
+      </place>
+      <transition id="arr_arrive">
+        <name>
+          <text>надходження</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>40.0</timeDelay>
+          <delayMeanValue>40.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="50" y="-700"/>
+        </graphics>
+      </transition>
+      <arc id="arr_a1" source="arr_gen" target="arr_arrive">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arr_a2" source="arr_arrive" target="arr_gen">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arr_a3" source="arr_arrive" target="arr_wait">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object1">
+      <name>
+        <text>Верстат 1 (norm 60±10)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="345" index="1" modelId="m1" name="Верстат 1 (norm 60±10)" priority="0" width="450" x="675" y="-800"/>
+      </toolspecific>
+      <place id="m1_in">
+        <name>
+          <text>деталь на верстаті</text>
+        </name>
+        <graphics>
+          <position x="750" y="-700"/>
+        </graphics>
+      </place>
+      <place id="m1_ready">
+        <name>
+          <text>оброблено</text>
+        </name>
+        <graphics>
+          <position x="1050" y="-700"/>
+        </graphics>
+      </place>
+      <place id="m1_slots">
+        <name>
+          <text>вільні місця</text>
+        </name>
+        <initialMarking>
+          <text>3</text>
+        </initialMarking>
+        <graphics>
+          <position x="900" y="-550"/>
+        </graphics>
+      </place>
+      <transition id="m1_proc">
+        <name>
+          <text>обробка</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>60.0</timeDelay>
+          <delayMeanValue>60.0</delayMeanValue>
+          <standardDeviation>10.0</standardDeviation>
+          <distribution>norm</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="900" y="-700"/>
+        </graphics>
+      </transition>
+      <arc id="m1_a1" source="m1_in" target="m1_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m1_a2" source="m1_proc" target="m1_ready">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object2">
+      <name>
+        <text>Верстат 2 (exp 100)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="345" index="2" modelId="m2" name="Верстат 2 (exp 100)" priority="0" width="450" x="1525" y="-800"/>
+      </toolspecific>
+      <place id="m2_in">
+        <name>
+          <text>деталь на верстаті</text>
+        </name>
+        <graphics>
+          <position x="1600" y="-700"/>
+        </graphics>
+      </place>
+      <place id="m2_ready">
+        <name>
+          <text>оброблено</text>
+        </name>
+        <graphics>
+          <position x="1900" y="-700"/>
+        </graphics>
+      </place>
+      <place id="m2_slots">
+        <name>
+          <text>вільні місця</text>
+        </name>
+        <initialMarking>
+          <text>3</text>
+        </initialMarking>
+        <graphics>
+          <position x="1750" y="-550"/>
+        </graphics>
+      </place>
+      <transition id="m2_proc">
+        <name>
+          <text>обробка</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>100.0</timeDelay>
+          <delayMeanValue>100.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1750" y="-700"/>
+        </graphics>
+      </transition>
+      <arc id="m2_a1" source="m2_in" target="m2_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="m2_a2" source="m2_proc" target="m2_ready">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object3">
+      <name>
+        <text>Склад</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="345" index="3" modelId="st" name="Склад" priority="0" width="450" x="2375" y="-800"/>
+      </toolspecific>
+      <place id="st_in">
+        <name>
+          <text>деталь доставлено</text>
+        </name>
+        <graphics>
+          <position x="2450" y="-700"/>
+        </graphics>
+      </place>
+      <place id="st_stored">
+        <name>
+          <text>склад</text>
+        </name>
+        <graphics>
+          <position x="2750" y="-700"/>
+        </graphics>
+      </place>
+      <place id="st_spots">
+        <name>
+          <text>місця розвантаження</text>
+        </name>
+        <initialMarking>
+          <text>3</text>
+        </initialMarking>
+        <graphics>
+          <position x="2600" y="-550"/>
+        </graphics>
+      </place>
+      <transition id="st_store">
+        <name>
+          <text>розміщення на складі</text>
+        </name>
+        <graphics>
+          <position x="2600" y="-700"/>
+        </graphics>
+      </transition>
+      <arc id="st_a1" source="st_in" target="st_store">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="st_a2" source="st_store" target="st_stored">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="st_a3" source="st_store" target="st_spots">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object4">
+      <name>
+        <text>Керування роботами</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="1165" index="4" modelId="disp" name="Керування роботами" priority="0" width="2310" x="45" y="-330"/>
+      </toolspecific>
+      <place id="disp_RA">
+        <name>
+          <text>робот: пункт прибуття</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="120" y="45"/>
+        </graphics>
+      </place>
+      <place id="disp_RM1">
+        <name>
+          <text>робот: верстат 1</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="120" y="215"/>
+        </graphics>
+      </place>
+      <place id="disp_RM2">
+        <name>
+          <text>робот: верстат 2</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="120" y="385"/>
+        </graphics>
+      </place>
+      <place id="disp_RS">
+        <name>
+          <text>робот: склад</text>
+        </name>
+        <graphics>
+          <position x="120" y="555"/>
+        </graphics>
+      </place>
+      <referencePlace id="disp_wait1" ref="arr_wait">
+        <name>
+          <text>деталь чекає 1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="580" y="-230"/>
+        </graphics>
+      </referencePlace>
+      <referencePlace id="disp_dest1" ref="m1_slots">
+        <name>
+          <text>місце призначення 1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+          <fusedInitialMarking>3</fusedInitialMarking>
+        </toolspecific>
+        <graphics>
+          <position x="920" y="-230"/>
+        </graphics>
+      </referencePlace>
+      <place id="disp_at1">
+        <name>
+          <text>робот біля деталі 1</text>
+        </name>
+        <graphics>
+          <position x="980" y="740"/>
+        </graphics>
+      </place>
+      <referencePlace id="disp_wait2" ref="m1_ready">
+        <name>
+          <text>деталь чекає 2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="1230" y="-230"/>
+        </graphics>
+      </referencePlace>
+      <referencePlace id="disp_dest2" ref="m2_slots">
+        <name>
+          <text>місце призначення 2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+          <fusedInitialMarking>3</fusedInitialMarking>
+        </toolspecific>
+        <graphics>
+          <position x="1570" y="-230"/>
+        </graphics>
+      </referencePlace>
+      <place id="disp_at2">
+        <name>
+          <text>робот біля деталі 2</text>
+        </name>
+        <graphics>
+          <position x="1630" y="740"/>
+        </graphics>
+      </place>
+      <referencePlace id="disp_wait3" ref="m2_ready">
+        <name>
+          <text>деталь чекає 3</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="1880" y="-230"/>
+        </graphics>
+      </referencePlace>
+      <referencePlace id="disp_dest3" ref="st_spots">
+        <name>
+          <text>місце призначення 3</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+          <fusedInitialMarking>3</fusedInitialMarking>
+        </toolspecific>
+        <graphics>
+          <position x="2220" y="-230"/>
+        </graphics>
+      </referencePlace>
+      <place id="disp_at3">
+        <name>
+          <text>робот біля деталі 3</text>
+        </name>
+        <graphics>
+          <position x="2280" y="740"/>
+        </graphics>
+      </place>
+      <transition id="disp_goA_1">
+        <name>
+          <text>робот пункт прибуття -&gt; пункт прибуття</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>100</priority>
+        </toolspecific>
+        <graphics>
+          <position x="748" y="0"/>
+        </graphics>
+      </transition>
+      <transition id="disp_goM1_1">
+        <name>
+          <text>робот верстат 1 -&gt; пункт прибуття</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>6.0</timeDelay>
+          <delayMeanValue>6.0</delayMeanValue>
+          <priority>94</priority>
+        </toolspecific>
+        <graphics>
+          <position x="748" y="170"/>
+        </graphics>
+      </transition>
+      <transition id="disp_goM2_1">
+        <name>
+          <text>робот верстат 2 -&gt; пункт прибуття</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>13.0</timeDelay>
+          <delayMeanValue>13.0</delayMeanValue>
+          <priority>87</priority>
+        </toolspecific>
+        <graphics>
+          <position x="748" y="340"/>
+        </graphics>
+      </transition>
+      <transition id="disp_goS_1">
+        <name>
+          <text>робот склад -&gt; пункт прибуття</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>18.0</timeDelay>
+          <delayMeanValue>18.0</delayMeanValue>
+          <priority>82</priority>
+        </toolspecific>
+        <graphics>
+          <position x="748" y="510"/>
+        </graphics>
+      </transition>
+      <transition id="disp_goA_2">
+        <name>
+          <text>робот пункт прибуття -&gt; верстат 1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>6.0</timeDelay>
+          <delayMeanValue>6.0</delayMeanValue>
+          <priority>94</priority>
+        </toolspecific>
+        <graphics>
+          <position x="1398" y="45"/>
+        </graphics>
+      </transition>
+      <transition id="disp_goM1_2">
+        <name>
+          <text>робот верстат 1 -&gt; верстат 1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>100</priority>
+        </toolspecific>
+        <graphics>
+          <position x="1398" y="215"/>
+        </graphics>
+      </transition>
+      <transition id="disp_goM2_2">
+        <name>
+          <text>робот верстат 2 -&gt; верстат 1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>7.0</timeDelay>
+          <delayMeanValue>7.0</delayMeanValue>
+          <priority>93</priority>
+        </toolspecific>
+        <graphics>
+          <position x="1398" y="385"/>
+        </graphics>
+      </transition>
+      <transition id="disp_goS_2">
+        <name>
+          <text>робот склад -&gt; верстат 1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>12.0</timeDelay>
+          <delayMeanValue>12.0</delayMeanValue>
+          <priority>88</priority>
+        </toolspecific>
+        <graphics>
+          <position x="1398" y="555"/>
+        </graphics>
+      </transition>
+      <transition id="disp_goA_3">
+        <name>
+          <text>робот пункт прибуття -&gt; верстат 2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>13.0</timeDelay>
+          <delayMeanValue>13.0</delayMeanValue>
+          <priority>87</priority>
+        </toolspecific>
+        <graphics>
+          <position x="2048" y="90"/>
+        </graphics>
+      </transition>
+      <transition id="disp_goM1_3">
+        <name>
+          <text>робот верстат 1 -&gt; верстат 2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>7.0</timeDelay>
+          <delayMeanValue>7.0</delayMeanValue>
+          <priority>93</priority>
+        </toolspecific>
+        <graphics>
+          <position x="2048" y="260"/>
+        </graphics>
+      </transition>
+      <transition id="disp_goM2_3">
+        <name>
+          <text>робот верстат 2 -&gt; верстат 2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>100</priority>
+        </toolspecific>
+        <graphics>
+          <position x="2048" y="430"/>
+        </graphics>
+      </transition>
+      <transition id="disp_goS_3">
+        <name>
+          <text>робот склад -&gt; верстат 2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>5.0</timeDelay>
+          <delayMeanValue>5.0</delayMeanValue>
+          <priority>95</priority>
+        </toolspecific>
+        <graphics>
+          <position x="2048" y="600"/>
+        </graphics>
+      </transition>
+      <arc id="disp_a1" source="disp_RA" target="disp_goA_1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a2" source="disp_wait1" target="disp_goA_1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a3" source="disp_dest1" target="disp_goA_1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a5" source="disp_RM1" target="disp_goM1_1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a6" source="disp_wait1" target="disp_goM1_1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a7" source="disp_dest1" target="disp_goM1_1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a9" source="disp_RM2" target="disp_goM2_1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a10" source="disp_wait1" target="disp_goM2_1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a11" source="disp_dest1" target="disp_goM2_1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a13" source="disp_RS" target="disp_goS_1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a14" source="disp_wait1" target="disp_goS_1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a15" source="disp_dest1" target="disp_goS_1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a17" source="disp_RA" target="disp_goA_2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a18" source="disp_wait2" target="disp_goA_2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a19" source="disp_dest2" target="disp_goA_2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a21" source="disp_RM1" target="disp_goM1_2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a22" source="disp_wait2" target="disp_goM1_2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a23" source="disp_dest2" target="disp_goM1_2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a25" source="disp_RM2" target="disp_goM2_2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a26" source="disp_wait2" target="disp_goM2_2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a27" source="disp_dest2" target="disp_goM2_2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a29" source="disp_RS" target="disp_goS_2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a30" source="disp_wait2" target="disp_goS_2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a31" source="disp_dest2" target="disp_goS_2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a33" source="disp_RA" target="disp_goA_3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a34" source="disp_wait3" target="disp_goA_3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a35" source="disp_dest3" target="disp_goA_3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a37" source="disp_RM1" target="disp_goM1_3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a38" source="disp_wait3" target="disp_goM1_3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a39" source="disp_dest3" target="disp_goM1_3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a41" source="disp_RM2" target="disp_goM2_3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a42" source="disp_wait3" target="disp_goM2_3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a43" source="disp_dest3" target="disp_goM2_3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a45" source="disp_RS" target="disp_goS_3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a46" source="disp_wait3" target="disp_goS_3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a47" source="disp_dest3" target="disp_goS_3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a4" source="disp_goA_1" target="disp_at1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a8" source="disp_goM1_1" target="disp_at1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a12" source="disp_goM2_1" target="disp_at1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a16" source="disp_goS_1" target="disp_at1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a20" source="disp_goA_2" target="disp_at2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a24" source="disp_goM1_2" target="disp_at2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a28" source="disp_goM2_2" target="disp_at2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a32" source="disp_goS_2" target="disp_at2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a36" source="disp_goA_3" target="disp_at3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a40" source="disp_goM1_3" target="disp_at3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a44" source="disp_goM2_3" target="disp_at3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="disp_a48" source="disp_goS_3" target="disp_at3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object5">
+      <name>
+        <text>Перевезення 1 (пункт прибуття → верстат 1)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="345" index="5" modelId="tr1" name="Перевезення 1 (пункт прибуття → верстат 1)" priority="0" width="750" x="-75" y="850"/>
+      </toolspecific>
+      <referencePlace id="tr1_at" ref="disp_at1">
+        <name>
+          <text>робот біля деталі</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="0" y="950"/>
+        </graphics>
+      </referencePlace>
+      <place id="tr1_loaded">
+        <name>
+          <text>робот з деталлю</text>
+        </name>
+        <graphics>
+          <position x="300" y="950"/>
+        </graphics>
+      </place>
+      <place id="tr1_freed">
+        <name>
+          <text>звільнене місце</text>
+        </name>
+        <graphics>
+          <position x="150" y="1100"/>
+        </graphics>
+      </place>
+      <referencePlace id="tr1_deliv" ref="m1_in">
+        <name>
+          <text>доставлена деталь</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="600" y="950"/>
+        </graphics>
+      </referencePlace>
+      <referencePlace id="tr1_rfree" ref="disp_RM1">
+        <name>
+          <text>робот вільний у пункті призначення</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+          <fusedInitialMarking>1</fusedInitialMarking>
+        </toolspecific>
+        <graphics>
+          <position x="450" y="1100"/>
+        </graphics>
+      </referencePlace>
+      <transition id="tr1_grab">
+        <name>
+          <text>захоплення</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>8.0</timeDelay>
+          <delayMeanValue>8.0</delayMeanValue>
+          <standardDeviation>1.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="150" y="950"/>
+        </graphics>
+      </transition>
+      <transition id="tr1_carry">
+        <name>
+          <text>переміщення і вивільнення</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>14.0</timeDelay>
+          <delayMeanValue>14.0</delayMeanValue>
+          <standardDeviation>1.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="450" y="950"/>
+        </graphics>
+      </transition>
+      <arc id="tr1_a1" source="tr1_at" target="tr1_grab">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="tr1_a4" source="tr1_loaded" target="tr1_carry">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="tr1_a2" source="tr1_grab" target="tr1_loaded">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="tr1_a3" source="tr1_grab" target="tr1_freed">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="tr1_a5" source="tr1_carry" target="tr1_deliv">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="tr1_a6" source="tr1_carry" target="tr1_rfree">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object6">
+      <name>
+        <text>Перевезення 2 (верстат 1 → верстат 2)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="345" index="6" modelId="tr2" name="Перевезення 2 (верстат 1 → верстат 2)" priority="0" width="750" x="825" y="850"/>
+      </toolspecific>
+      <referencePlace id="tr2_at" ref="disp_at2">
+        <name>
+          <text>робот біля деталі</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="900" y="950"/>
+        </graphics>
+      </referencePlace>
+      <place id="tr2_loaded">
+        <name>
+          <text>робот з деталлю</text>
+        </name>
+        <graphics>
+          <position x="1200" y="950"/>
+        </graphics>
+      </place>
+      <referencePlace id="tr2_freed" ref="m1_slots">
+        <name>
+          <text>звільнене місце</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+          <fusedInitialMarking>3</fusedInitialMarking>
+        </toolspecific>
+        <graphics>
+          <position x="1050" y="1100"/>
+        </graphics>
+      </referencePlace>
+      <referencePlace id="tr2_deliv" ref="m2_in">
+        <name>
+          <text>доставлена деталь</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="1500" y="950"/>
+        </graphics>
+      </referencePlace>
+      <referencePlace id="tr2_rfree" ref="disp_RM2">
+        <name>
+          <text>робот вільний у пункті призначення</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+          <fusedInitialMarking>1</fusedInitialMarking>
+        </toolspecific>
+        <graphics>
+          <position x="1350" y="1100"/>
+        </graphics>
+      </referencePlace>
+      <transition id="tr2_grab">
+        <name>
+          <text>захоплення</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>8.0</timeDelay>
+          <delayMeanValue>8.0</delayMeanValue>
+          <standardDeviation>1.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1050" y="950"/>
+        </graphics>
+      </transition>
+      <transition id="tr2_carry">
+        <name>
+          <text>переміщення і вивільнення</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>15.0</timeDelay>
+          <delayMeanValue>15.0</delayMeanValue>
+          <standardDeviation>1.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1350" y="950"/>
+        </graphics>
+      </transition>
+      <arc id="tr2_a1" source="tr2_at" target="tr2_grab">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="tr2_a4" source="tr2_loaded" target="tr2_carry">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="tr2_a2" source="tr2_grab" target="tr2_loaded">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="tr2_a3" source="tr2_grab" target="tr2_freed">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="tr2_a5" source="tr2_carry" target="tr2_deliv">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="tr2_a6" source="tr2_carry" target="tr2_rfree">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object7">
+      <name>
+        <text>Перевезення 3 (верстат 2 → склад)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="345" index="7" modelId="tr3" name="Перевезення 3 (верстат 2 → склад)" priority="0" width="750" x="1725" y="850"/>
+      </toolspecific>
+      <referencePlace id="tr3_at" ref="disp_at3">
+        <name>
+          <text>робот біля деталі</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="1800" y="950"/>
+        </graphics>
+      </referencePlace>
+      <place id="tr3_loaded">
+        <name>
+          <text>робот з деталлю</text>
+        </name>
+        <graphics>
+          <position x="2100" y="950"/>
+        </graphics>
+      </place>
+      <referencePlace id="tr3_freed" ref="m2_slots">
+        <name>
+          <text>звільнене місце</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+          <fusedInitialMarking>3</fusedInitialMarking>
+        </toolspecific>
+        <graphics>
+          <position x="1950" y="1100"/>
+        </graphics>
+      </referencePlace>
+      <referencePlace id="tr3_deliv" ref="st_in">
+        <name>
+          <text>доставлена деталь</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="2400" y="950"/>
+        </graphics>
+      </referencePlace>
+      <referencePlace id="tr3_rfree" ref="disp_RS">
+        <name>
+          <text>робот вільний у пункті призначення</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="2250" y="1100"/>
+        </graphics>
+      </referencePlace>
+      <transition id="tr3_grab">
+        <name>
+          <text>захоплення</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>8.0</timeDelay>
+          <delayMeanValue>8.0</delayMeanValue>
+          <standardDeviation>1.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1950" y="950"/>
+        </graphics>
+      </transition>
+      <transition id="tr3_carry">
+        <name>
+          <text>переміщення і вивільнення</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>13.0</timeDelay>
+          <delayMeanValue>13.0</delayMeanValue>
+          <standardDeviation>1.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="2250" y="950"/>
+        </graphics>
+      </transition>
+      <arc id="tr3_a1" source="tr3_at" target="tr3_grab">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="tr3_a4" source="tr3_loaded" target="tr3_carry">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="tr3_a2" source="tr3_grab" target="tr3_loaded">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="tr3_a3" source="tr3_grab" target="tr3_freed">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="tr3_a5" source="tr3_carry" target="tr3_deliv">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="tr3_a6" source="tr3_carry" target="tr3_rfree">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <toolspecific tool="PetriObjModel" version="2.8.1">
+      <petriObjectLinks>
+        <link sourceElement="4" sourceElementId="disp_wait1" sourceObject="4" targetElement="1" targetElementId="arr_wait" targetObject="0" type="placeFusion"/>
+        <link sourceElement="5" sourceElementId="disp_dest1" sourceObject="4" targetElement="2" targetElementId="m1_slots" targetObject="1" type="placeFusion"/>
+        <link sourceElement="0" sourceElementId="tr1_at" sourceObject="5" targetElement="6" targetElementId="disp_at1" targetObject="4" type="placeFusion"/>
+        <link sourceElement="3" sourceElementId="tr1_deliv" sourceObject="5" targetElement="0" targetElementId="m1_in" targetObject="1" type="placeFusion"/>
+        <link sourceElement="4" sourceElementId="tr1_rfree" sourceObject="5" targetElement="1" targetElementId="disp_RM1" targetObject="4" type="placeFusion"/>
+        <link sourceElement="7" sourceElementId="disp_wait2" sourceObject="4" targetElement="1" targetElementId="m1_ready" targetObject="1" type="placeFusion"/>
+        <link sourceElement="8" sourceElementId="disp_dest2" sourceObject="4" targetElement="2" targetElementId="m2_slots" targetObject="2" type="placeFusion"/>
+        <link sourceElement="0" sourceElementId="tr2_at" sourceObject="6" targetElement="9" targetElementId="disp_at2" targetObject="4" type="placeFusion"/>
+        <link sourceElement="3" sourceElementId="tr2_deliv" sourceObject="6" targetElement="0" targetElementId="m2_in" targetObject="2" type="placeFusion"/>
+        <link sourceElement="4" sourceElementId="tr2_rfree" sourceObject="6" targetElement="2" targetElementId="disp_RM2" targetObject="4" type="placeFusion"/>
+        <link sourceElement="2" sourceElementId="tr2_freed" sourceObject="6" targetElement="2" targetElementId="m1_slots" targetObject="1" type="placeFusion"/>
+        <link sourceElement="10" sourceElementId="disp_wait3" sourceObject="4" targetElement="1" targetElementId="m2_ready" targetObject="2" type="placeFusion"/>
+        <link sourceElement="11" sourceElementId="disp_dest3" sourceObject="4" targetElement="2" targetElementId="st_spots" targetObject="3" type="placeFusion"/>
+        <link sourceElement="0" sourceElementId="tr3_at" sourceObject="7" targetElement="12" targetElementId="disp_at3" targetObject="4" type="placeFusion"/>
+        <link sourceElement="3" sourceElementId="tr3_deliv" sourceObject="7" targetElement="0" targetElementId="st_in" targetObject="3" type="placeFusion"/>
+        <link sourceElement="4" sourceElementId="tr3_rfree" sourceObject="7" targetElement="3" targetElementId="disp_RS" targetObject="4" type="placeFusion"/>
+        <link sourceElement="2" sourceElementId="tr3_freed" sourceObject="7" targetElement="2" targetElementId="m2_slots" targetObject="2" type="placeFusion"/>
+      </petriObjectLinks>
+    </toolspecific>
+  </net>
+</pnml>

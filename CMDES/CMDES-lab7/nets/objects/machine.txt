@@ -1,0 +1,22 @@
+
+public static PetriNet CreateNetMachine() throws ExceptionInvalidNetStructure, ExceptionInvalidTimeDelay {
+	ArrayList<PetriP> d_P = new ArrayList<>();
+	ArrayList<PetriT> d_T = new ArrayList<>();
+	ArrayList<ArcIn> d_In = new ArrayList<>();
+	ArrayList<ArcOut> d_Out = new ArrayList<>();
+	d_P.add(new PetriP("деталь на верстаті",0));
+	d_P.add(new PetriP("оброблено",0));
+	d_P.add(new PetriP("вільні місця",3));
+	d_T.add(new PetriT("обробка",60.0));
+	d_T.get(0).setDistribution("norm", d_T.get(0).getTimeServ());
+	d_T.get(0).setParamDeviation(10.0);
+	d_In.add(new ArcIn(d_P.get(0),d_T.get(0),1));
+	d_Out.add(new ArcOut(d_T.get(0),d_P.get(1),1));
+	PetriNet d_Net = new PetriNet("Machine",d_P,d_T,d_In,d_Out);
+	PetriP.initNext();
+	PetriT.initNext();
+	ArcIn.initNext();
+	ArcOut.initNext();
+
+	return d_Net;
+}

@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="QueueNetwork" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>QueueNetwork</text>
+    </name>
+    <page id="object0">
+      <name>
+        <text>Generator(2,0)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="195" index="0" modelId="gen" name="Generator(2,0)" priority="0" width="450" x="-225" y="-100"/>
+      </toolspecific>
+      <place id="gen_P1">
+        <name>
+          <text>P1</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="-150" y="0"/>
+        </graphics>
+      </place>
+      <referencePlace id="gen_P2" ref="smo1_P1">
+        <name>
+          <text>P2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="150" y="0"/>
+        </graphics>
+      </referencePlace>
+      <transition id="gen_T1">
+        <name>
+          <text>T1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>2.0</timeDelay>
+          <delayMeanValue>2.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="0" y="0"/>
+        </graphics>
+      </transition>
+      <arc id="gen_a1" source="gen_P1" target="gen_T1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="gen_a2" source="gen_T1" target="gen_P1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="gen_a3" source="gen_T1" target="gen_P2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object1">
+      <name>
+        <text>SMO 1 (1; 0,6)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="345" index="1" modelId="smo1" name="SMO 1 (1; 0,6)" priority="0" width="450" x="325" y="-250"/>
+      </toolspecific>
+      <place id="smo1_P1">
+        <name>
+          <text>P1</text>
+        </name>
+        <graphics>
+          <position x="400" y="0"/>
+        </graphics>
+      </place>
+      <place id="smo1_P2">
+        <name>
+          <text>P2</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="550" y="-150"/>
+        </graphics>
+      </place>
+      <referencePlace id="smo1_P3" ref="fork_P1">
+        <name>
+          <text>P3</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="700" y="0"/>
+        </graphics>
+      </referencePlace>
+      <transition id="smo1_T1">
+        <name>
+          <text>T1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>0.6</timeDelay>
+          <delayMeanValue>0.6</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="550" y="0"/>
+        </graphics>
+      </transition>
+      <arc id="smo1_a1" source="smo1_P1" target="smo1_T1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="smo1_a2" source="smo1_P2" target="smo1_T1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="smo1_a3" source="smo1_T1" target="smo1_P2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="smo1_a4" source="smo1_T1" target="smo1_P3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object2">
+      <name>
+        <text>Fork(0,15; 0,13; 0,3)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="585" index="2" modelId="fork" name="Fork(0,15; 0,13; 0,3)" priority="0" width="450" x="875" y="-295"/>
+      </toolspecific>
+      <place id="fork_P1">
+        <name>
+          <text>P1</text>
+        </name>
+        <graphics>
+          <position x="950" y="0"/>
+        </graphics>
+      </place>
+      <referencePlace id="fork_P2" ref="smo2_P1">
+        <name>
+          <text>P2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="1250" y="-195"/>
+        </graphics>
+      </referencePlace>
+      <referencePlace id="fork_P3" ref="smo3_P1">
+        <name>
+          <text>P3</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="1250" y="-65"/>
+        </graphics>
+      </referencePlace>
+      <referencePlace id="fork_P4" ref="smo4_P1">
+        <name>
+          <text>P4</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="1250" y="65"/>
+        </graphics>
+      </referencePlace>
+      <place id="fork_P5">
+        <name>
+          <text>P5</text>
+        </name>
+        <graphics>
+          <position x="1250" y="195"/>
+        </graphics>
+      </place>
+      <transition id="fork_T1">
+        <name>
+          <text>T1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <probability>0.15</probability>
+        </toolspecific>
+        <graphics>
+          <position x="1100" y="-195"/>
+        </graphics>
+      </transition>
+      <transition id="fork_T2">
+        <name>
+          <text>T2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <probability>0.13</probability>
+        </toolspecific>
+        <graphics>
+          <position x="1100" y="-65"/>
+        </graphics>
+      </transition>
+      <transition id="fork_T3">
+        <name>
+          <text>T3</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <probability>0.3</probability>
+        </toolspecific>
+        <graphics>
+          <position x="1100" y="65"/>
+        </graphics>
+      </transition>
+      <transition id="fork_T4">
+        <name>
+          <text>T4</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <probability>0.42</probability>
+        </toolspecific>
+        <graphics>
+          <position x="1100" y="195"/>
+        </graphics>
+      </transition>
+      <arc id="fork_a1" source="fork_P1" target="fork_T1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="fork_a3" source="fork_P1" target="fork_T2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="fork_a5" source="fork_P1" target="fork_T3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="fork_a7" source="fork_P1" target="fork_T4">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="fork_a2" source="fork_T1" target="fork_P2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="fork_a4" source="fork_T2" target="fork_P3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="fork_a6" source="fork_T3" target="fork_P4">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="fork_a8" source="fork_T4" target="fork_P5">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object3">
+      <name>
+        <text>SMO 2 (1; 0,3)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="345" index="3" modelId="smo2" name="SMO 2 (1; 0,3)" priority="0" width="450" x="675" y="430"/>
+      </toolspecific>
+      <place id="smo2_P1">
+        <name>
+          <text>P1</text>
+        </name>
+        <graphics>
+          <position x="1050" y="530"/>
+        </graphics>
+      </place>
+      <place id="smo2_P2">
+        <name>
+          <text>P2</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="900" y="680"/>
+        </graphics>
+      </place>
+      <referencePlace id="smo2_P3" ref="smo1_P1">
+        <name>
+          <text>P3</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="750" y="530"/>
+        </graphics>
+      </referencePlace>
+      <transition id="smo2_T1">
+        <name>
+          <text>T1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>0.3</timeDelay>
+          <delayMeanValue>0.3</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="900" y="530"/>
+        </graphics>
+      </transition>
+      <arc id="smo2_a1" source="smo2_P1" target="smo2_T1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="smo2_a2" source="smo2_P2" target="smo2_T1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="smo2_a3" source="smo2_T1" target="smo2_P2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="smo2_a4" source="smo2_T1" target="smo2_P3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object4">
+      <name>
+        <text>SMO 3 (1; 0,4)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="345" index="4" modelId="smo3" name="SMO 3 (1; 0,4)" priority="0" width="450" x="675" y="810"/>
+      </toolspecific>
+      <place id="smo3_P1">
+        <name>
+          <text>P1</text>
+        </name>
+        <graphics>
+          <position x="1050" y="910"/>
+        </graphics>
+      </place>
+      <place id="smo3_P2">
+        <name>
+          <text>P2</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="900" y="1060"/>
+        </graphics>
+      </place>
+      <referencePlace id="smo3_P3" ref="smo1_P1">
+        <name>
+          <text>P3</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="750" y="910"/>
+        </graphics>
+      </referencePlace>
+      <transition id="smo3_T1">
+        <name>
+          <text>T1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>0.4</timeDelay>
+          <delayMeanValue>0.4</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="900" y="910"/>
+        </graphics>
+      </transition>
+      <arc id="smo3_a1" source="smo3_P1" target="smo3_T1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="smo3_a2" source="smo3_P2" target="smo3_T1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="smo3_a3" source="smo3_T1" target="smo3_P2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="smo3_a4" source="smo3_T1" target="smo3_P3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object5">
+      <name>
+        <text>SMO 4 (2; 0,1)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="345" index="5" modelId="smo4" name="SMO 4 (2; 0,1)" priority="0" width="450" x="675" y="1190"/>
+      </toolspecific>
+      <place id="smo4_P1">
+        <name>
+          <text>P1</text>
+        </name>
+        <graphics>
+          <position x="1050" y="1290"/>
+        </graphics>
+      </place>
+      <place id="smo4_P2">
+        <name>
+          <text>P2</text>
+        </name>
+        <initialMarking>
+          <text>2</text>
+        </initialMarking>
+        <graphics>
+          <position x="900" y="1440"/>
+        </graphics>
+      </place>
+      <referencePlace id="smo4_P3" ref="smo1_P1">
+        <name>
+          <text>P3</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="750" y="1290"/>
+        </graphics>
+      </referencePlace>
+      <transition id="smo4_T1">
+        <name>
+          <text>T1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>0.1</timeDelay>
+          <delayMeanValue>0.1</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="900" y="1290"/>
+        </graphics>
+      </transition>
+      <arc id="smo4_a1" source="smo4_P1" target="smo4_T1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="smo4_a2" source="smo4_P2" target="smo4_T1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="smo4_a3" source="smo4_T1" target="smo4_P2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="smo4_a4" source="smo4_T1" target="smo4_P3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <toolspecific tool="PetriObjModel" version="2.8.1">
+      <petriObjectLinks>
+        <link sourceElement="1" sourceElementId="gen_P2" sourceObject="0" targetElement="0" targetElementId="smo1_P1" targetObject="1" type="placeFusion"/>
+        <link sourceElement="2" sourceElementId="smo1_P3" sourceObject="1" targetElement="0" targetElementId="fork_P1" targetObject="2" type="placeFusion"/>
+        <link sourceElement="1" sourceElementId="fork_P2" sourceObject="2" targetElement="0" targetElementId="smo2_P1" targetObject="3" type="placeFusion"/>
+        <link sourceElement="2" sourceElementId="smo2_P3" sourceObject="3" targetElement="0" targetElementId="smo1_P1" targetObject="1" type="placeFusion"/>
+        <link sourceElement="2" sourceElementId="fork_P3" sourceObject="2" targetElement="0" targetElementId="smo3_P1" targetObject="4" type="placeFusion"/>
+        <link sourceElement="2" sourceElementId="smo3_P3" sourceObject="4" targetElement="0" targetElementId="smo1_P1" targetObject="1" type="placeFusion"/>
+        <link sourceElement="3" sourceElementId="fork_P4" sourceObject="2" targetElement="0" targetElementId="smo4_P1" targetObject="5" type="placeFusion"/>
+        <link sourceElement="2" sourceElementId="smo4_P3" sourceObject="5" targetElement="0" targetElementId="smo1_P1" targetObject="1" type="placeFusion"/>
+      </petriObjectLinks>
+    </toolspecific>
+  </net>
+</pnml>

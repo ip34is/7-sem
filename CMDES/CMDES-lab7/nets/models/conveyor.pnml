@@ -1,0 +1,585 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="ConveyorObjects" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>ConveyorObjects</text>
+    </name>
+    <page id="object0">
+      <name>
+        <text>Надходження(0,25)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="195" index="0" modelId="src" name="Надходження(0,25)" priority="0" width="450" x="-875" y="-100"/>
+      </toolspecific>
+      <place id="src_gen">
+        <name>
+          <text>генератор</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="-800" y="0"/>
+        </graphics>
+      </place>
+      <referencePlace id="src_out" ref="d1_at">
+        <name>
+          <text>деталь надійшла</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="-500" y="0"/>
+        </graphics>
+      </referencePlace>
+      <transition id="src_arrive">
+        <name>
+          <text>надходження</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>0.25</timeDelay>
+          <delayMeanValue>0.25</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="-650" y="0"/>
+        </graphics>
+      </transition>
+      <arc id="src_a1" source="src_gen" target="src_arrive">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="src_a2" source="src_arrive" target="src_gen">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="src_a3" source="src_arrive" target="src_out">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object1">
+      <name>
+        <text>Пристрій 1 (конвеєр 1,0)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="515" index="1" modelId="d1" name="Пристрій 1 (конвеєр 1,0)" priority="0" width="600" x="-225" y="-100"/>
+      </toolspecific>
+      <place id="d1_at">
+        <name>
+          <text>біля пристрою</text>
+        </name>
+        <graphics>
+          <position x="0" y="0"/>
+        </graphics>
+      </place>
+      <place id="d1_free">
+        <name>
+          <text>пристрій вільний</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="-150" y="160"/>
+        </graphics>
+      </place>
+      <place id="d1_done">
+        <name>
+          <text>оброблено</text>
+        </name>
+        <graphics>
+          <position x="0" y="320"/>
+        </graphics>
+      </place>
+      <referencePlace id="d1_next" ref="d2_at">
+        <name>
+          <text>наступна точка</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="300" y="0"/>
+        </graphics>
+      </referencePlace>
+      <transition id="d1_proc">
+        <name>
+          <text>обробка</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+          <priority>1</priority>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1" y="160"/>
+        </graphics>
+      </transition>
+      <transition id="d1_move">
+        <name>
+          <text>конвеєр</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="150" y="0"/>
+        </graphics>
+      </transition>
+      <arc id="d1_a1" source="d1_at" target="d1_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d1_a2" source="d1_free" target="d1_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d1_a5" source="d1_at" target="d1_move">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d1_a3" source="d1_proc" target="d1_free">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d1_a4" source="d1_proc" target="d1_done">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d1_a6" source="d1_move" target="d1_next">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object2">
+      <name>
+        <text>Пристрій 2 (конвеєр 1,0)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="515" index="2" modelId="d2" name="Пристрій 2 (конвеєр 1,0)" priority="0" width="600" x="425" y="-100"/>
+      </toolspecific>
+      <place id="d2_at">
+        <name>
+          <text>біля пристрою</text>
+        </name>
+        <graphics>
+          <position x="650" y="0"/>
+        </graphics>
+      </place>
+      <place id="d2_free">
+        <name>
+          <text>пристрій вільний</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="500" y="160"/>
+        </graphics>
+      </place>
+      <place id="d2_done">
+        <name>
+          <text>оброблено</text>
+        </name>
+        <graphics>
+          <position x="650" y="320"/>
+        </graphics>
+      </place>
+      <referencePlace id="d2_next" ref="d3_at">
+        <name>
+          <text>наступна точка</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="950" y="0"/>
+        </graphics>
+      </referencePlace>
+      <transition id="d2_proc">
+        <name>
+          <text>обробка</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+          <priority>1</priority>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="651" y="160"/>
+        </graphics>
+      </transition>
+      <transition id="d2_move">
+        <name>
+          <text>конвеєр</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="800" y="0"/>
+        </graphics>
+      </transition>
+      <arc id="d2_a1" source="d2_at" target="d2_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d2_a2" source="d2_free" target="d2_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d2_a5" source="d2_at" target="d2_move">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d2_a3" source="d2_proc" target="d2_free">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d2_a4" source="d2_proc" target="d2_done">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d2_a6" source="d2_move" target="d2_next">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object3">
+      <name>
+        <text>Пристрій 3 (конвеєр 1,0)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="515" index="3" modelId="d3" name="Пристрій 3 (конвеєр 1,0)" priority="0" width="600" x="1075" y="-100"/>
+      </toolspecific>
+      <place id="d3_at">
+        <name>
+          <text>біля пристрою</text>
+        </name>
+        <graphics>
+          <position x="1300" y="0"/>
+        </graphics>
+      </place>
+      <place id="d3_free">
+        <name>
+          <text>пристрій вільний</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="1150" y="160"/>
+        </graphics>
+      </place>
+      <place id="d3_done">
+        <name>
+          <text>оброблено</text>
+        </name>
+        <graphics>
+          <position x="1300" y="320"/>
+        </graphics>
+      </place>
+      <referencePlace id="d3_next" ref="d4_at">
+        <name>
+          <text>наступна точка</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="1600" y="0"/>
+        </graphics>
+      </referencePlace>
+      <transition id="d3_proc">
+        <name>
+          <text>обробка</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+          <priority>1</priority>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1301" y="160"/>
+        </graphics>
+      </transition>
+      <transition id="d3_move">
+        <name>
+          <text>конвеєр</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="1450" y="0"/>
+        </graphics>
+      </transition>
+      <arc id="d3_a1" source="d3_at" target="d3_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d3_a2" source="d3_free" target="d3_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d3_a5" source="d3_at" target="d3_move">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d3_a3" source="d3_proc" target="d3_free">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d3_a4" source="d3_proc" target="d3_done">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d3_a6" source="d3_move" target="d3_next">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object4">
+      <name>
+        <text>Пристрій 4 (конвеєр 1,0)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="515" index="4" modelId="d4" name="Пристрій 4 (конвеєр 1,0)" priority="0" width="600" x="1725" y="-100"/>
+      </toolspecific>
+      <place id="d4_at">
+        <name>
+          <text>біля пристрою</text>
+        </name>
+        <graphics>
+          <position x="1950" y="0"/>
+        </graphics>
+      </place>
+      <place id="d4_free">
+        <name>
+          <text>пристрій вільний</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="1800" y="160"/>
+        </graphics>
+      </place>
+      <place id="d4_done">
+        <name>
+          <text>оброблено</text>
+        </name>
+        <graphics>
+          <position x="1950" y="320"/>
+        </graphics>
+      </place>
+      <referencePlace id="d4_next" ref="d5_at">
+        <name>
+          <text>наступна точка</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="2250" y="0"/>
+        </graphics>
+      </referencePlace>
+      <transition id="d4_proc">
+        <name>
+          <text>обробка</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+          <priority>1</priority>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1951" y="160"/>
+        </graphics>
+      </transition>
+      <transition id="d4_move">
+        <name>
+          <text>конвеєр</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="2100" y="0"/>
+        </graphics>
+      </transition>
+      <arc id="d4_a1" source="d4_at" target="d4_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d4_a2" source="d4_free" target="d4_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d4_a5" source="d4_at" target="d4_move">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d4_a3" source="d4_proc" target="d4_free">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d4_a4" source="d4_proc" target="d4_done">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d4_a6" source="d4_move" target="d4_next">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object5">
+      <name>
+        <text>Пристрій 5 (конвеєр 5,0)</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" height="515" index="5" modelId="d5" name="Пристрій 5 (конвеєр 5,0)" priority="0" width="600" x="2375" y="-750"/>
+      </toolspecific>
+      <place id="d5_at">
+        <name>
+          <text>біля пристрою</text>
+        </name>
+        <graphics>
+          <position x="2600" y="-650"/>
+        </graphics>
+      </place>
+      <place id="d5_free">
+        <name>
+          <text>пристрій вільний</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="2450" y="-490"/>
+        </graphics>
+      </place>
+      <place id="d5_done">
+        <name>
+          <text>оброблено</text>
+        </name>
+        <graphics>
+          <position x="2600" y="-330"/>
+        </graphics>
+      </place>
+      <referencePlace id="d5_next" ref="d1_at">
+        <name>
+          <text>наступна точка</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="2900" y="-650"/>
+        </graphics>
+      </referencePlace>
+      <transition id="d5_proc">
+        <name>
+          <text>обробка</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+          <priority>1</priority>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="2601" y="-490"/>
+        </graphics>
+      </transition>
+      <transition id="d5_move">
+        <name>
+          <text>конвеєр</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>5.0</timeDelay>
+          <delayMeanValue>5.0</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="2750" y="-650"/>
+        </graphics>
+      </transition>
+      <arc id="d5_a1" source="d5_at" target="d5_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d5_a2" source="d5_free" target="d5_proc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d5_a5" source="d5_at" target="d5_move">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d5_a3" source="d5_proc" target="d5_free">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d5_a4" source="d5_proc" target="d5_done">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="d5_a6" source="d5_move" target="d5_next">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <toolspecific tool="PetriObjModel" version="2.8.1">
+      <petriObjectLinks>
+        <link sourceElement="1" sourceElementId="src_out" sourceObject="0" targetElement="0" targetElementId="d1_at" targetObject="1" type="placeFusion"/>
+        <link sourceElement="3" sourceElementId="d1_next" sourceObject="1" targetElement="0" targetElementId="d2_at" targetObject="2" type="placeFusion"/>
+        <link sourceElement="3" sourceElementId="d2_next" sourceObject="2" targetElement="0" targetElementId="d3_at" targetObject="3" type="placeFusion"/>
+        <link sourceElement="3" sourceElementId="d3_next" sourceObject="3" targetElement="0" targetElementId="d4_at" targetObject="4" type="placeFusion"/>
+        <link sourceElement="3" sourceElementId="d4_next" sourceObject="4" targetElement="0" targetElementId="d5_at" targetObject="5" type="placeFusion"/>
+        <link sourceElement="3" sourceElementId="d5_next" sourceObject="5" targetElement="0" targetElementId="d1_at" targetObject="1" type="placeFusion"/>
+      </petriObjectLinks>
+    </toolspecific>
+  </net>
+</pnml>

@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="Bus" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>Bus</text>
+    </name>
+    <page id="object0">
+      <name>
+        <text>Free elements</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" index="0" modelId="free" name="Free elements" priority="0" x="0" y="0"/>
+      </toolspecific>
+      <place id="at1">
+        <name>
+          <text>на зупинці 1</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="0" y="0"/>
+        </graphics>
+      </place>
+      <place id="arr2">
+        <name>
+          <text>прибув на 2</text>
+        </name>
+        <graphics>
+          <position x="400" y="0"/>
+        </graphics>
+      </place>
+      <place id="at2">
+        <name>
+          <text>на зупинці 2</text>
+        </name>
+        <graphics>
+          <position x="800" y="0"/>
+        </graphics>
+      </place>
+      <place id="arr1">
+        <name>
+          <text>прибув на 1</text>
+        </name>
+        <graphics>
+          <position x="400" y="300"/>
+        </graphics>
+      </place>
+      <place id="paid">
+        <name>
+          <text>перевезено</text>
+        </name>
+        <graphics>
+          <position x="400" y="-160"/>
+        </graphics>
+      </place>
+      <place id="inbus">
+        <name>
+          <text>пасажири в салоні</text>
+        </name>
+        <graphics>
+          <position x="400" y="150"/>
+        </graphics>
+      </place>
+      <place id="seats">
+        <name>
+          <text>вільні місця</text>
+        </name>
+        <initialMarking>
+          <text>25</text>
+        </initialMarking>
+        <graphics>
+          <position x="400" y="470"/>
+        </graphics>
+      </place>
+      <place id="q1">
+        <name>
+          <text>черга на зупинці 1</text>
+        </name>
+        <graphics>
+          <position x="-340" y="150"/>
+        </graphics>
+      </place>
+      <place id="q2">
+        <name>
+          <text>черга на зупинці 2</text>
+        </name>
+        <graphics>
+          <position x="1140" y="150"/>
+        </graphics>
+      </place>
+      <transition id="d12">
+        <name>
+          <text>рейс 1-2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>20.0</timeDelay>
+          <delayMeanValue>20.0</delayMeanValue>
+          <standardDeviation>5.0</standardDeviation>
+          <priority>1</priority>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="201" y="0"/>
+        </graphics>
+      </transition>
+      <transition id="u2">
+        <name>
+          <text>висадка на 2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>5.0</timeDelay>
+          <delayMeanValue>5.0</delayMeanValue>
+          <standardDeviation>1.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="600" y="0"/>
+        </graphics>
+      </transition>
+      <transition id="d21">
+        <name>
+          <text>рейс 2-1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>20.0</timeDelay>
+          <delayMeanValue>20.0</delayMeanValue>
+          <standardDeviation>5.0</standardDeviation>
+          <priority>1</priority>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="601" y="300"/>
+        </graphics>
+      </transition>
+      <transition id="u1">
+        <name>
+          <text>висадка на 1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>5.0</timeDelay>
+          <delayMeanValue>5.0</delayMeanValue>
+          <standardDeviation>1.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="200" y="300"/>
+        </graphics>
+      </transition>
+      <transition id="b1">
+        <name>
+          <text>посадка на 1</text>
+        </name>
+        <graphics>
+          <position x="-170" y="150"/>
+        </graphics>
+      </transition>
+      <transition id="b2">
+        <name>
+          <text>посадка на 2</text>
+        </name>
+        <graphics>
+          <position x="970" y="150"/>
+        </graphics>
+      </transition>
+      <arc id="a1" source="q1" target="b1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a2" source="seats" target="b1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a3" source="at1" target="b1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <informational>true</informational>
+        </toolspecific>
+      </arc>
+      <arc id="a5" source="q2" target="b2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a6" source="seats" target="b2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a7" source="at2" target="b2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <informational>true</informational>
+        </toolspecific>
+      </arc>
+      <arc id="a9" source="at1" target="d12">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a10" source="inbus" target="d12">
+        <inscription>
+          <text>25</text>
+        </inscription>
+      </arc>
+      <arc id="a13" source="arr2" target="u2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a16" source="at2" target="d21">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a17" source="inbus" target="d21">
+        <inscription>
+          <text>25</text>
+        </inscription>
+      </arc>
+      <arc id="a20" source="arr1" target="u1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a4" source="b1" target="inbus">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a8" source="b2" target="inbus">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a11" source="d12" target="arr2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a12" source="d12" target="paid">
+        <inscription>
+          <text>25</text>
+        </inscription>
+      </arc>
+      <arc id="a14" source="u2" target="at2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a15" source="u2" target="seats">
+        <inscription>
+          <text>25</text>
+        </inscription>
+      </arc>
+      <arc id="a18" source="d21" target="arr1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a19" source="d21" target="paid">
+        <inscription>
+          <text>25</text>
+        </inscription>
+      </arc>
+      <arc id="a21" source="u1" target="at1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a22" source="u1" target="seats">
+        <inscription>
+          <text>25</text>
+        </inscription>
+      </arc>
+    </page>
+    <toolspecific tool="PetriObjModel" version="2.8.1">
+      <petriObjectLinks/>
+    </toolspecific>
+  </net>
+</pnml>
