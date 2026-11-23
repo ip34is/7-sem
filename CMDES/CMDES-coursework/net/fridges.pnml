@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="FridgeInventory" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>FridgeInventory</text>
+    </name>
+    <page id="object0">
+      <name>
+        <text>Free elements</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" index="0" modelId="free" name="Free elements" priority="0" x="0" y="0"/>
+      </toolspecific>
+      <place id="P1">
+        <name>
+          <text>P1 генератор попиту</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="0" y="0"/>
+        </graphics>
+      </place>
+      <place id="P2">
+        <name>
+          <text>P2 покупець</text>
+        </name>
+        <graphics>
+          <position x="300" y="0"/>
+        </graphics>
+      </place>
+      <place id="P5">
+        <name>
+          <text>P5 продано</text>
+        </name>
+        <graphics>
+          <position x="640" y="-300"/>
+        </graphics>
+      </place>
+      <place id="P6">
+        <name>
+          <text>P6 продаж не відбувся</text>
+        </name>
+        <graphics>
+          <position x="640" y="0"/>
+        </graphics>
+      </place>
+      <place id="P4">
+        <name>
+          <text>P4 невдоволений попит</text>
+        </name>
+        <graphics>
+          <position x="640" y="170"/>
+        </graphics>
+      </place>
+      <place id="P3">
+        <name>
+          <text>P3 запас</text>
+        </name>
+        <initialMarking>
+          <text>72</text>
+        </initialMarking>
+        <graphics>
+          <position x="980" y="-170"/>
+        </graphics>
+      </place>
+      <place id="P7">
+        <name>
+          <text>P7 нестача до рівня</text>
+        </name>
+        <graphics>
+          <position x="300" y="330"/>
+        </graphics>
+      </place>
+      <place id="P8">
+        <name>
+          <text>P8 таймер перегляду</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="0" y="600"/>
+        </graphics>
+      </place>
+      <place id="P9">
+        <name>
+          <text>P9 перегляд запасу</text>
+        </name>
+        <graphics>
+          <position x="300" y="600"/>
+        </graphics>
+      </place>
+      <place id="P10">
+        <name>
+          <text>P10 переглядів без замовлення</text>
+        </name>
+        <graphics>
+          <position x="640" y="690"/>
+        </graphics>
+      </place>
+      <transition id="T1">
+        <name>
+          <text>T1 попит</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>0.2</timeDelay>
+          <delayMeanValue>0.2</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="150" y="0"/>
+        </graphics>
+      </transition>
+      <transition id="T2">
+        <name>
+          <text>T2 продаж</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>2</priority>
+        </toolspecific>
+        <graphics>
+          <position x="471" y="-170"/>
+        </graphics>
+      </transition>
+      <transition id="T3">
+        <name>
+          <text>T3 інший магазин</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>1</priority>
+          <probability>0.8</probability>
+        </toolspecific>
+        <graphics>
+          <position x="471" y="0"/>
+        </graphics>
+      </transition>
+      <transition id="T4">
+        <name>
+          <text>T4 повторне замовлення</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>1</priority>
+          <probability>0.2</probability>
+        </toolspecific>
+        <graphics>
+          <position x="471" y="170"/>
+        </graphics>
+      </transition>
+      <transition id="T5">
+        <name>
+          <text>T5 видача відкладених</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <priority>3</priority>
+        </toolspecific>
+        <graphics>
+          <position x="812" y="170"/>
+        </graphics>
+      </transition>
+      <transition id="T6">
+        <name>
+          <text>T6 перегляд</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>4.0</timeDelay>
+          <delayMeanValue>4.0</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="150" y="600"/>
+        </graphics>
+      </transition>
+      <transition id="T7">
+        <name>
+          <text>T7 замовлення і доставка</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>3.0</timeDelay>
+          <delayMeanValue>3.0</delayMeanValue>
+          <priority>1</priority>
+        </toolspecific>
+        <graphics>
+          <position x="811" y="520"/>
+        </graphics>
+      </transition>
+      <transition id="T8">
+        <name>
+          <text>T8 без замовлення</text>
+        </name>
+        <graphics>
+          <position x="470" y="690"/>
+        </graphics>
+      </transition>
+      <arc id="a1" source="P1" target="T1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a4" source="P2" target="T2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a5" source="P3" target="T2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a8" source="P2" target="T3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a10" source="P2" target="T4">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a13" source="P4" target="T5">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a14" source="P3" target="T5">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a16" source="P8" target="T6">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a19" source="P9" target="T7">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a20" source="P9" target="T8">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="aq1" source="P7" target="T7">
+        <inscription>
+          <text>1</text>
+        </inscription>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <multiplicityParameter>q</multiplicityParameter>
+        </toolspecific>
+      </arc>
+      <arc id="a2" source="T1" target="P1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a3" source="T1" target="P2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a6" source="T2" target="P5">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a7" source="T2" target="P7">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a9" source="T3" target="P6">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a11" source="T4" target="P4">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a12" source="T4" target="P7">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a15" source="T5" target="P5">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a17" source="T6" target="P8">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a18" source="T6" target="P9">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a21" source="T8" target="P10">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="aq2" source="T7" target="P3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <multiplicityParameter>q</multiplicityParameter>
+        </toolspecific>
+      </arc>
+    </page>
+    <toolspecific tool="PetriObjModel" version="2.8.1">
+      <petriObjectLinks/>
+    </toolspecific>
+  </net>
+</pnml>

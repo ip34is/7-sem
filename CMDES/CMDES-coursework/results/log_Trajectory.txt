@@ -1,0 +1,1 @@
+Траєкторія за 104 тижні записана в results/trajectory.csv
