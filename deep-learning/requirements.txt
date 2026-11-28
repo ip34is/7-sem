@@ -1,0 +1,11 @@
+numpy
+pandas
+matplotlib
+jinja2
+imageio
+ipython
+graphviz            # python-обгортка; для побудови графа MDP потрібен ще системний Graphviz (команда dot)
+gymnasium[toy-text,classic-control]
+stable-baselines3   # lab4
+torch               # lab4
+jupyter
